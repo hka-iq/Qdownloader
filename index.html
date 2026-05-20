@@ -150,7 +150,8 @@
 
       for (let i = 0; i < links.length; i++) {
         try {
-          const response = await fetch(links[i]);
+          const proxyUrl = 'https://corsproxy.io/?';
+          const response = await fetch(proxyUrl + encodeURIComponent(links[i]));
           const blob = await response.blob();
 
           const url = URL.createObjectURL(blob);
@@ -167,7 +168,7 @@
 
           log(`تم تنزيل الصورة ${i + 1}`);
         } catch (error) {
-          log(`فشل تنزيل الرابط رقم ${i + 1}`);
+          log(`فشل الوصول إلى الرابط رقم ${i + 1}`);
         }
       }
 
@@ -189,7 +190,8 @@
 
       for (let i = 0; i < links.length; i++) {
         try {
-          const response = await fetch(links[i]);
+          const proxyUrl = 'https://corsproxy.io/?';
+          const response = await fetch(proxyUrl + encodeURIComponent(links[i]));
           const blob = await response.blob();
 
           const imageUrl = URL.createObjectURL(blob);
